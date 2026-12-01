@@ -2,7 +2,7 @@
 
 A 2-layer shield PCB that plugs straight onto a **NUCLEO-F411RE** (STM32F411) and turns it into a self-contained motion logger: IMU over I²C, a microSD card over SPI, and a Seeed **XIAO ESP32-C3** as a wireless link.
 
-Designed in **Altium Designer**. v1 is being fabricated and SMT-assembled by **JLCPCB** (see [Status](#status)).
+Designed in **Altium Designer**, fabricated and SMT-assembled by **JLCPCB**, and brought up on hardware (see [Status](#status)).
 
 Firmware lives in a separate repo: **[imu-logger-stm32](https://github.com/1ismai1/imu-logger-stm32)** (bare-metal / register-level STM32, FreeRTOS, DMA, FatFS on exFAT).
 
@@ -22,7 +22,13 @@ Full PDF (schematic + layout): [docs/IMU_Shield.pdf](docs/IMU_Shield.pdf)
 
 | Rev | Date | Status |
 |---|---|---|
-| v1 | Ordered 2026-10-14 | In fabrication, not yet tested on hardware |
+| v1 | Ordered 2026-10-14 · Brought up Nov 2026 | **Assembled and tested on hardware** |
+
+### Bring-up & test results
+
+- Caught **3 pin conflicts** during pre-power-on checks.
+- Verified the GPIO-switched 3.3 V SD rail (`AP2112K-3.3` via `SD_EN` / `PC7`): measured **0 V** when switched off, allowing firmware to hard power-cycle a locked SD card without unplugging USB.
+- Integrated shield support in [imu-logger-stm32](https://github.com/1ismai1/imu-logger-stm32) (`SD_EN`, `SD_CD` card detect, debug pins moved off `USART1`) and logged a **30+ minute endurance run** (186,445 continuous 100 Hz samples) with **zero dropped samples**.
 
 ## Board at a glance
 
